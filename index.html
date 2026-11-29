@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182112">
+  <meta name="description" content="Шесть вопросов о питании, гормонах и физической активности во время беременности.">
+  <title>Осведомлённость о материнстве</title>
+  <link rel="preload" href="garden.jpg" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="quiz.js"></script>
+</head>
+<body>
+  <div class="scene" aria-hidden="true"></div>
+  <header class="masthead">
+    <span class="wordmark"><span class="flower" aria-hidden="true">✿</span> О материнстве</span>
+    <nav aria-label="Информация о тесте">
+      <button type="button" class="glass" id="show-stats"><span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span> Статистика</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cover" id="cover" aria-labelledby="cover-title">
+      <div class="cover-content arrive">
+        <p class="kicker light">Образовательный тест</p>
+        <h1 id="cover-title" tabindex="-1">Осведомлённость <em>о материнстве</em></h1>
+        <div class="cover-bottom">
+          <div>
+            <p class="description">Проверьте, что вы знаете о питании, гормонах и физической активности во время беременности.</p>
+            <p class="meta">6 вопросов <span aria-hidden="true">·</span> около 2 минут</p>
+          </div>
+          <button type="button" class="primary" id="start">Начать тест <span class="button-icon" aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" id="quiz" hidden aria-labelledby="question-title">
+      <div class="paper question-paper">
+        <div class="progress-caption">
+          <span id="question-number"></span>
+          <span id="question-topic"></span>
+        </div>
+        <div class="progress" id="progress" role="progressbar" aria-label="Порядковый номер вопроса" aria-valuemin="1"><span></span></div>
+        <form id="question-form">
+          <div id="question-body">
+            <h2 id="question-title" tabindex="-1"></h2>
+            <div class="options" id="options" role="radiogroup" aria-labelledby="question-title"></div>
+          </div>
+          <div class="question-actions">
+            <button type="button" class="quiet" id="back"><span aria-hidden="true">←</span> Назад</button>
+            <button type="submit" class="primary ink" id="next" disabled>Далее</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="workspace results" id="results" hidden aria-labelledby="result-title">
+      <div class="paper result-paper">
+        <p class="kicker">Ваш результат</p>
+        <h2 id="result-title" tabindex="-1"><span id="score"></span><span class="out-of"> из 6</span></h2>
+        <p id="result-description">Правильные ответы и пояснения доступны ниже.</p>
+        <div class="result-actions">
+          <button type="button" class="primary ink" id="review">Разобрать ответы <span aria-hidden="true">↓</span></button>
+          <button type="button" class="quiet" id="restart">Пройти ещё раз <span aria-hidden="true">↺</span></button>
+        </div>
+      </div>
+      <section class="paper statistics" aria-labelledby="inline-stats-title">
+        <h2 id="inline-stats-title">Статистика</h2>
+        <p class="stats-note">Данные для примера. Каждые 24 часа добавляются два условных прохождения.</p>
+        <div id="inline-stats"></div>
+      </section>
+      <section class="paper review-paper" aria-labelledby="review-title">
+        <h2 id="review-title" tabindex="-1">Разбор ответов</h2>
+        <ol id="review-list"></ol>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="stats-dialog" aria-labelledby="stats-title">
+    <div class="dialog-head">
+      <h2 id="stats-title">Статистика</h2>
+      <form method="dialog"><button class="close" aria-label="Закрыть" autofocus>×</button></form>
+    </div>
+    <p class="stats-note">Данные для примера. Каждые 24 часа добавляются два условных прохождения.</p>
+    <div id="dialog-stats"></div>
+  </dialog>
+</body>
+</html>
