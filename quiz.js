@@ -1,5 +1,5 @@
 import { questions } from './questions.js';
-import { exampleStatistics, timeUntilNextBatch } from './statistics.js';
+import { exampleStatistics, participantScores, timeUntilNextBatch } from './statistics.js?v=2';
 
 const get = (id) => document.getElementById(id);
 const total = questions.length;
@@ -131,6 +131,19 @@ function updateStatistics() {
   const stats = exampleStatistics(now);
   for (const target of targets) renderStatistics(target, stats);
   statsTimer = setTimeout(updateStatistics, timeUntilNextBatch(now) + 30);
+}
+
+for (const id of ['inline-stats', 'dialog-stats']) {
+  const details = element('details', undefined, 'participant-list');
+  const label = element('summary', 'Условные участники (' + participantScores.length + ')');
+  const list = element('ul', undefined, 'participant-scores');
+  for (const [index, score] of participantScores.entries()) {
+    const row = element('li');
+    row.append(element('span', 'Участник ' + (index + 1)), element('strong', score + ' из ' + total));
+    list.append(row);
+  }
+  details.append(label, list);
+  get(id).after(details);
 }
 
 document.addEventListener('visibilitychange', () => {

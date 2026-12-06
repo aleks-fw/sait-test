@@ -262,3 +262,10 @@ dialog::backdrop { background: #10180dbd; backdrop-filter: blur(5px); }
 }
 
 .stats-note { margin: 0 0 16px; font-size: .87rem; color: var(--muted); line-height: 1.45; }
+
+.participant-list { margin-top: 20px; border-top: 1px solid var(--line); }
+.participant-list summary { padding: 14px 0; min-height: 44px; cursor: pointer; font-weight: 680; }
+.participant-list summary:focus-visible { outline: 3px solid #597a34; outline-offset: 3px; }
+.participant-scores { list-style: none; margin: 0; padding: 0; }
+.participant-scores li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: .9rem; }
+.participant-scores strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
